@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets/|manifest.webmanifest|sw.js|legendary-one-logo.png|favicon.svg).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}

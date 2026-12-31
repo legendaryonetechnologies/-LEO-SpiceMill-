@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-burgundy-50: #fdf2f5;
+  --color-burgundy-100: #fae5eb;
+  --color-burgundy-200: #f4cdd9;
+  --color-burgundy-300: #e8a2b7;
+  --color-burgundy-400: #d56c8d;
+  --color-burgundy-500: #b83b65;
+  --color-burgundy-600: #932349;
+  --color-burgundy-700: #761b3a;
+  --color-burgundy-800: #5c162e;
+  --color-burgundy-900: #461124;
+  --color-burgundy-950: #2b0915;
+
+  --color-saffron-50: #fff9eb;
+  --color-saffron-100: #fef0c7;
+  --color-saffron-200: #fddf8a;
+  --color-saffron-300: #fcc94e;
+  --color-saffron-400: #f5aa1e;
+  --color-saffron-500: #d97706;
+  --color-saffron-600: #b45309;
+  --color-saffron-700: #92400e;
+  --color-saffron-800: #78350f;
+  --color-saffron-900: #5c280b;
+
+  --color-ivory-50: #fcfaf7;
+  --color-ivory-100: #faf6f0;
+  --color-ivory-200: #f2ebe0;
+  --color-ivory-300: #e5d9c6;
+  --color-ivory-400: #cfc0a8;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-100);
+    color: #241916;
+  }
+
+  html.dark {
+    background-color: #161114;
+    color: #f4eee6;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.spice-card {
+  background-color: #ffffff;
+  border: 1px solid #e7ddd0;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(43, 9, 21, 0.04);
+}
+
+.dark .spice-card {
+  background-color: #20181c;
+  border-color: #362830;
+  box-shadow: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .spice-card {
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+}
